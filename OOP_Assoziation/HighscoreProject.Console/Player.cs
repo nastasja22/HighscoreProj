@@ -29,6 +29,7 @@ namespace HighscoreProject.ConsoleApp
             //this.highscores = new List<Highscore>();
         }
 
+        private int id;
         private string firstName;
         private string lastName;
         private string username;
@@ -121,6 +122,11 @@ namespace HighscoreProject.ConsoleApp
             {
                 return false;
             }
+        }
+
+        public void AddAchievement(Achievement achievement, DateTime date)
+        {
+            //ausprogrammieren
         }
     }
 }

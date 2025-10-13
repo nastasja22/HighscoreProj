@@ -16,6 +16,7 @@ namespace HighscoreProject.ConsoleApp
             this.date = date;
         }
 
+        private int id;
         private int score;
         private Game game;
         private Player player;

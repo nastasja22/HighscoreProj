@@ -39,10 +39,10 @@ namespace HighscoreProject.ConsoleApp
             player2.AddHighscore(highscore5);
             player2.AddHighscore(highscore6);
 
-            //player1.PrintAllHighscores();
-            //player2.PrintAllHighscores();
+            player1.PrintAllHighscores();
+            player2.PrintAllHighscores();
 
-            //player1.PrintGameHighscores(game1);
+            player1.PrintGameHighscores(game1);
 
             game1.AddHighscore(highscore1);
             game1.AddHighscore(highscore7);
@@ -80,6 +80,8 @@ namespace HighscoreProject.ConsoleApp
 
             Console.WriteLine("Team 2:");
             team2.GetPlayers().ForEach(p => Console.WriteLine(p.GetUsername()));
+
+            PrintTeamRanking(game1, team1);
         }
 
         public static void PrintRanking(Game g)
@@ -99,13 +101,30 @@ namespace HighscoreProject.ConsoleApp
             }
         }
 
-        public void PrintTeamRanking(Game g)
+        public static void PrintTeamRanking(Game g, Team team)
         {
-            var highscores = new List<Highscore>();
+            // Dictionary: Spielername -> Gesamtscore für das Spiel
+            var playerScores = new Dictionary<string, int>();
 
-            foreach (Player player in players)
+            foreach (var player in team.GetPlayers())
             {
-                highscores.AddRange(player.GetHighscores().Where(h => h.GetGame().GetTitle() == g.GetTitle()));
+                // Alle Highscores des Spielers für das gewünschte Spiel aufsummieren
+                int sum = player.GetHighscores()
+                                .Where(h => h.GetGame().GetTitle() == g.GetTitle())
+                                .Sum(h => h.GetScore());
+
+                playerScores[player.GetUsername()] = sum;
+            }
+
+            // Nach Score absteigend sortieren
+            var sorted = playerScores.OrderByDescending(kvp => kvp.Value);
+
+            Console.WriteLine($"Team-Ranking für '{team.GetName()}' im Spiel '{g.GetTitle()}':");
+            int rank = 1;
+            foreach (var kvp in sorted)
+            {
+                Console.WriteLine($"{rank}. {kvp.Key} - {kvp.Value} Punkte");
+                rank++;
             }
         }
     }

@@ -17,6 +17,7 @@ namespace HighscoreProject.ConsoleApp
             this.releasedAt = releasedAt;
         }
 
+        private int id;
         private string title;
         private string genre;
         private string publisher;
