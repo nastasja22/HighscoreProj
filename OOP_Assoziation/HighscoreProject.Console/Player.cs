@@ -10,7 +10,7 @@ namespace HighscoreProject.ConsoleApp
     {
         public Player(string firstname, string lastName, string username, string email)
         {
-            firstName = firstname;
+            this.firstName = firstname;
             this.lastName = lastName;
             this.username = username;
 
@@ -33,24 +33,23 @@ namespace HighscoreProject.ConsoleApp
         private string lastName;
         private string username;
         private string email;
-        //Variante 1 to initiali
-        //ze the list
+        //Variante 1 to initialize the list
         //List must be initialized to avoid null reference exceptions => can be done in constructor as well
         private List<Highscore> highscores = new List<Highscore>();
 
         public string GetFirstName()
         {
-            return firstName;
+            return this.firstName;
         }
 
         public void SetFirstName(string firstname)
         {
-            firstName = firstname;
+            this.firstName = firstname;
         }
 
         public string GetLastName()
         {
-            return lastName;
+            return this.lastName;
         }
 
         public void SetLastName(string lastName)
@@ -60,7 +59,7 @@ namespace HighscoreProject.ConsoleApp
 
         public string GetUsername()
         {
-            return username;
+            return this.username;
         }
 
         public void SetUsername(string username)
@@ -70,7 +69,7 @@ namespace HighscoreProject.ConsoleApp
 
         public string GetEmail()
         {
-            return email;
+            return this.email;
         }
 
         public void SetEmail(string email)
@@ -85,12 +84,12 @@ namespace HighscoreProject.ConsoleApp
 
         public List<Highscore> GetHighscores()
         {
-            return highscores;
+            return this.highscores;
         }
 
         public void AddHighscore(Highscore highscore)
         {
-            highscores.Add(highscore);
+            this.highscores.Add(highscore);
         }
 
         public void PrintAllHighscores()
